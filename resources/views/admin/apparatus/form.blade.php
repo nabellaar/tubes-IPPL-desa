@@ -13,8 +13,12 @@
             </h2>
         </div>
 
-        <form action="{{ $apparatus->exists ? route('admin.apparatus.update', $apparatus->id) : route('admin.apparatus.store') }}" method="POST">
+        <form action="{{ $apparatus->exists ? route('admin.apparatus.update', $apparatus->id) : route('admin.apparatus.store') }}" 
+              method="POST"
+              enctype="multipart/form-data">
+              
             @csrf
+
             @if($apparatus->exists)
                 @method('PUT')
             @endif
@@ -22,6 +26,7 @@
             <!-- Name -->
             <div class="form-group">
                 <label for="name" class="form-label">Nama Lengkap & Gelar</label>
+
                 <input 
                     type="text" 
                     name="name" 
@@ -31,14 +36,19 @@
                     value="{{ old('name', $apparatus->name) }}" 
                     required
                 >
+
                 @error('name')
-                    <span class="form-error"><i class="fa-solid fa-triangle-exclamation"></i> {{ $message }}</span>
+                    <span class="form-error">
+                        <i class="fa-solid fa-triangle-exclamation"></i> 
+                        {{ $message }}
+                    </span>
                 @enderror
             </div>
 
-            <!-- Role/Jabatan -->
+            <!-- Role -->
             <div class="form-group">
                 <label for="role" class="form-label">Jabatan Struktural</label>
+
                 <input 
                     type="text" 
                     name="role" 
@@ -48,14 +58,21 @@
                     value="{{ old('role', $apparatus->role) }}" 
                     required
                 >
+
                 @error('role')
-                    <span class="form-error"><i class="fa-solid fa-triangle-exclamation"></i> {{ $message }}</span>
+                    <span class="form-error">
+                        <i class="fa-solid fa-triangle-exclamation"></i> 
+                        {{ $message }}
+                    </span>
                 @enderror
             </div>
 
             <!-- FontAwesome Icon -->
             <div class="form-group">
-                <label for="icon" class="form-label">Ikon Perwakilan (FontAwesome class)</label>
+                <label for="icon" class="form-label">
+                    Ikon Perwakilan (FontAwesome class)
+                </label>
+
                 <div style="display: flex; gap: 10px; align-items: center;">
                     <input 
                         type="text" 
@@ -66,21 +83,66 @@
                         value="{{ old('icon', $apparatus->icon ?? 'fa-user') }}" 
                         required
                     >
+
                     <span style="font-size: 1.5rem; color: var(--accent-color); min-width: 40px; text-align: center;">
                         <i class="fa-solid {{ old('icon', $apparatus->icon ?? 'fa-user') }}" id="iconPreview"></i>
                     </span>
                 </div>
+
                 <small style="color: var(--text-muted); display: block; margin-top: 6px;">
-                    Gunakan class dari FontAwesome 6 (solid). Contoh: `fa-user-tie` (Kepala Desa/Laki-laki), `fa-user-graduate` (Pendidikan), `fa-shield-halved` (Keamanan).
+                    Gunakan class dari FontAwesome 6 (solid).
                 </small>
+
                 @error('icon')
-                    <span class="form-error"><i class="fa-solid fa-triangle-exclamation"></i> {{ $message }}</span>
+                    <span class="form-error">
+                        <i class="fa-solid fa-triangle-exclamation"></i> 
+                        {{ $message }}
+                    </span>
                 @enderror
+            </div>
+
+            <!-- Upload Photo -->
+            <div class="form-group">
+                <label for="photo" class="form-label">
+                    Foto Aparatur
+                </label>
+
+                <input 
+                    type="file" 
+                    name="photo" 
+                    id="photo" 
+                    class="form-control @error('photo') is-invalid @enderror"
+                    accept="image/*"
+                >
+
+                @error('photo')
+                    <span class="form-error">
+                        <i class="fa-solid fa-triangle-exclamation"></i> 
+                        {{ $message }}
+                    </span>
+                @enderror
+
+                <div style="margin-top: 15px;">
+                    <img 
+                        id="photoPreview"
+                        src="{{ $apparatus->photo ? asset('storage/' . $apparatus->photo) : '#' }}"
+                        alt="Preview"
+                        style="
+                            width: 120px;
+                            border-radius: 12px;
+                            display: {{ $apparatus->photo ? 'block' : 'none' }};
+                            object-fit: cover;
+                        "
+                    >
+                </div>
             </div>
 
             <!-- Description -->
             <div class="form-group">
-                <label for="desc" class="form-label">Tugas / Deskripsi Singkat</label>
+                <label for="desc" class="form-label">
+                    Tugas / Deskripsi Singkat
+                </label>
+
                 <textarea 
                     name="desc" 
                     id="desc" 
@@ -89,14 +151,21 @@
                     placeholder="Deskripsikan secara singkat fungsi jabatan atau profil dinas yang bersangkutan..." 
                     required
                 >{{ old('desc', $apparatus->desc) }}</textarea>
+
                 @error('desc')
-                    <span class="form-error"><i class="fa-solid fa-triangle-exclamation"></i> {{ $message }}</span>
+                    <span class="form-error">
+                        <i class="fa-solid fa-triangle-exclamation"></i> 
+                        {{ $message }}
+                    </span>
                 @enderror
             </div>
 
-            <!-- Email Address -->
+            <!-- Email -->
             <div class="form-group">
-                <label for="email" class="form-label">Alamat Email Kontak (Opsional)</label>
+                <label for="email" class="form-label">
+                    Alamat Email Kontak (Opsional)
+                </label>
+
                 <input 
                     type="email" 
                     name="email" 
@@ -105,76 +174,70 @@
                     placeholder="Contoh: bambang@desa.go.id" 
                     value="{{ old('email', $apparatus->email) }}"
                 >
+
                 @error('email')
-                    <span class="form-error"><i class="fa-solid fa-triangle-exclamation"></i> {{ $message }}</span>
+                    <span class="form-error">
+                        <i class="fa-solid fa-triangle-exclamation"></i> 
+                        {{ $message }}
+                    </span>
                 @enderror
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                <!-- Facebook -->
-                <div class="form-group">
-                    <label for="facebook" class="form-label">Profil Facebook (Opsional URL)</label>
-                    <input 
-                        type="url" 
-                        name="facebook" 
-                        id="facebook" 
-                        class="form-control @error('facebook') is-invalid @enderror" 
-                        placeholder="Contoh: https://facebook.com/username" 
-                        value="{{ old('facebook', $apparatus->facebook) }}"
-                    >
-                    @error('facebook')
-                        <span class="form-error"><i class="fa-solid fa-triangle-exclamation"></i> {{ $message }}</span>
-                    @enderror
-                </div>
-
-                <!-- Instagram -->
-                <div class="form-group">
-                    <label for="instagram" class="form-label">Profil Instagram (Opsional URL)</label>
-                    <input 
-                        type="url" 
-                        name="instagram" 
-                        id="instagram" 
-                        class="form-control @error('instagram') is-invalid @enderror" 
-                        placeholder="Contoh: https://instagram.com/username" 
-                        value="{{ old('instagram', $apparatus->instagram) }}"
-                    >
-                    @error('instagram')
-                        <span class="form-error"><i class="fa-solid fa-triangle-exclamation"></i> {{ $message }}</span>
-                    @enderror
-                </div>
-            </div>
-
-            <!-- Action buttons -->
+            <!-- Buttons -->
             <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                
                 <a href="{{ route('admin.apparatus.index') }}" class="btn btn-secondary">
                     Batal
                 </a>
+
                 <button type="submit" class="btn btn-primary">
-                    <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+                    <i class="fa-solid fa-floppy-disk"></i> 
+                    Simpan Perubahan
                 </button>
             </div>
+
         </form>
     </div>
 @endsection
 
 @section('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const iconInput = document.getElementById('icon');
-            const iconPreview = document.getElementById('iconPreview');
-            
-            if (iconInput && iconPreview) {
-                iconInput.addEventListener('input', function() {
-                    const iconName = iconInput.value.trim();
-                    // Reset to default if empty
-                    if (iconName === '') {
-                        iconPreview.className = 'fa-solid fa-user';
-                    } else {
-                        // Apply class
-                        iconPreview.className = 'fa-solid ' + iconName;
-                    }
-                });
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ICON PREVIEW
+    const iconInput = document.getElementById('icon');
+    const iconPreview = document.getElementById('iconPreview');
+
+    if (iconInput && iconPreview) {
+        iconInput.addEventListener('input', function () {
+
+            const iconName = iconInput.value.trim();
+
+            if (iconName === '') {
+                iconPreview.className = 'fa-solid fa-user';
+            } else {
+                iconPreview.className = 'fa-solid ' + iconName;
             }
         });
-    </script>
+    }
+
+    // PHOTO PREVIEW
+    const photoInput = document.getElementById('photo');
+    const photoPreview = document.getElementById('photoPreview');
+
+    if (photoInput && photoPreview) {
+
+        photoInput.addEventListener('change', function (e) {
+
+            const file = e.target.files[0];
+
+            if (file) {
+                photoPreview.src = URL.createObjectURL(file);
+                photoPreview.style.display = 'block';
+            }
+        });
+    }
+
+});
+</script>
 @endsection

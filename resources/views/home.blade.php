@@ -156,36 +156,92 @@
         </div>
     </section>
 
-    <!-- Apparatus Section (Rendered dynamically using Blade loops) -->
-    <section class="apparatus-section section-padding" id="apparatus">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tagline">Pemerintahan</span>
-                <h2 class="section-title">Aparatur Pemimpin Desa</h2>
-                <div class="title-underline"></div>
-            </div>
-            
-            <div class="apparatus-grid">
-                @foreach ($apparatusList as $app)
-                    <div class="apparatus-card card-glow">
-                        <div class="apparatus-image-container">
-                            <div class="avatar-placeholder"><i class="fa-solid {{ $app['icon'] }}"></i></div>
-                            <div class="apparatus-socials">
-                                <a href="{{ $app['facebook'] }}" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                                <a href="{{ $app['instagram'] }}" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                                <a href="mailto:{{ $app['email'] }}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-                            </div>
-                        </div>
-                        <div class="apparatus-info">
-                            <h3>{{ $app['name'] }}</h3>
-                            <span class="apparatus-role">{{ $app['role'] }}</span>
-                            <p class="apparatus-desc">{{ $app['desc'] }}</p>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
+  <!-- Apparatus Section -->
+<section class="apparatus-section section-padding" id="apparatus">
+    <div class="container">
+
+        <!-- SECTION TITLE -->
+        <div class="section-header text-center">
+            <span class="section-tagline">Pemerintahan</span>
+            <h2 class="section-title">Aparatur Pemimpin Desa</h2>
+            <div class="title-underline"></div>
         </div>
-    </section>
+
+        <!-- GRID -->
+        <div class="apparatus-grid">
+
+            @foreach ($apparatusList as $app)
+
+                <div class="apparatus-card card-glow">
+
+                    <!-- FOTO -->
+                    <div class="apparatus-image-container">
+
+                        @if(!empty($app->photo))
+
+                            <img 
+                                src="{{ asset('storage/' . $app->photo) }}" 
+                                alt="{{ $app->name }}"
+                                class="apparatus-photo"
+                            >
+
+                        @else
+
+                            <!-- DEFAULT ICON -->
+                            <div class="avatar-placeholder">
+                                <i class="fa-solid {{ $app->icon }}"></i>
+                            </div>
+
+                        @endif
+
+                        <!-- SOCIAL MEDIA -->
+                        <div class="apparatus-socials">
+
+                            @if(!empty($app->facebook))
+                                <a href="{{ $app->facebook }}" target="_blank">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </a>
+                            @endif
+
+                            @if(!empty($app->instagram))
+                                <a href="{{ $app->instagram }}" target="_blank">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                            @endif
+
+                            @if(!empty($app->email))
+                                <a href="mailto:{{ $app->email }}">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </a>
+                            @endif
+
+                        </div>
+
+                    </div>
+
+                    <!-- INFO -->
+                    <div class="apparatus-info">
+
+                        <h3>{{ $app->name }}</h3>
+
+                        <span class="apparatus-role">
+                            {{ $app->role }}
+                        </span>
+
+                        <p class="apparatus-desc">
+                            {{ $app->desc }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            @endforeach
+
+        </div>
+
+    </div>
+</section>
 
     <!-- Tourism & Culture Section (Rendered dynamically using Blade loops) -->
     <section class="tourism-section section-padding" id="tourism">

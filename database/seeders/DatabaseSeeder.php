@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         // Create default admin user
         User::factory()->create([
             'name' => 'Admin Desa',
-            'email' => 'admin@desa.go.id',
+            'email' => 'admin@gmail.com',
             'password' => Hash::make('admin123'),
         ]);
 
